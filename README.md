@@ -66,8 +66,10 @@ after signing in. **Rotate the admin password after deploying.**
    variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
 4. Import `database/schema.sql` + `database/seed.sql` into the MySQL
    service (Railway TCP proxy + a local MySQL client, or the service's
-   data tools).
-5. Generate a domain under the web service's Networking settings.
+   data tools). Delete the TCP proxy when the import is done.
+5. Generate a domain under the web service's Networking settings and set
+   its **target port to 80** (Apache's listen port in the Dockerfile) —
+   without this the domain returns 502.
 
 Uploaded product images live on the container filesystem and reset on
 redeploy; seeded products use the placeholder image.
