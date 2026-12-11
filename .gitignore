@@ -1,0 +1,5 @@
+.env
+docs/
+*.log
+img/uploads/products/*
+!img/uploads/products/.htaccess
