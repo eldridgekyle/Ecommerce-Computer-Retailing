@@ -31,11 +31,15 @@ require __DIR__ . '/header.php';
             </div>
             <div class="mb-3">
                 <label class="form-label" for="password">Password</label>
-                <input class="form-control" id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+                <input class="form-control" id="password" name="password" type="password" minlength="5" maxlength="20"
+                       pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])[A-Za-z0-9]{5,20}"
+                       title="5-20 characters, at least 1 uppercase, 1 lowercase, 1 number; no spaces or special characters"
+                       autocomplete="new-password" required aria-describedby="pwd-requirements">
+                <div class="form-text text-secondary" id="pwd-requirements">5–20 characters, at least 1 uppercase, 1 lowercase, and 1 number. No spaces or special characters.</div>
             </div>
             <div class="mb-4">
                 <label class="form-label" for="password_confirmation">Confirm password</label>
-                <input class="form-control" id="password_confirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required>
+                <input class="form-control" id="password_confirmation" name="password_confirmation" type="password" minlength="5" maxlength="20" autocomplete="new-password" required>
             </div>
             <button class="btn btn-primary w-100 rounded-pill py-2" type="submit">Create account</button>
         </form>

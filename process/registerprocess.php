@@ -18,10 +18,11 @@ if ($fullName === '' || mb_strlen($fullName) > 120) {
     $error = 'Enter a name no longer than 120 characters.';
 } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 190) {
     $error = 'Enter a valid email address.';
-} elseif (mb_strlen($password) < 8) {
-    $error = 'Choose a password with at least 8 characters.';
 } elseif ($password !== $passwordConfirmation) {
     $error = 'The password confirmation does not match.';
+} elseif (!preg_match('/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])[A-Za-z0-9]{5,20}$/', $password)) {
+    // Lab 3 complexity rule: 1 uppercase, 1 lowercase, 1 number, no special chars/spaces, 5-20 chars.
+    $error = 'Password must be 5-20 characters with at least 1 uppercase, 1 lowercase and 1 number, and no spaces or special characters.';
 } else {
     try {
         (new UserDAO($db))->create($fullName, $email, password_hash($password, PASSWORD_DEFAULT), 'customer');
