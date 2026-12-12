@@ -58,7 +58,7 @@ The **transaction lock** matters: if two people try to buy the last item at the 
 
 ## Safety tricks (in kid words)
 
-- **Passwords scrambled** with `password_hash()` — even the shop owner can't read them. No password-complexity regex: only "at least 8 characters" (`mb_strlen($password) < 8` in `registerprocess.php`, plus HTML `minlength="8"`), so `aaaaaaaa` or `12345678` would pass
+- **Passwords scrambled** with `password_hash()` — even the shop owner can't read them. Registration also enforces a complexity regex (the Lab 3 rule, server + browser `pattern=`): 5–20 characters with at least 1 uppercase, 1 lowercase, and 1 number, and no spaces or special characters — so `aaaaaaaa`, `Abc123!`, and `Ab1` are all rejected
 - **CSRF token** — a secret handshake code on every form, so another website can't submit forms pretending to be you
 - **Prepared statements** — questions to the database are asked safely, so nobody can inject "SQL injection" tricks
 - **Photo rules** — only JPG/PNG/WebP, max 3 MB, saved with a random name
@@ -71,4 +71,3 @@ The **transaction lock** matters: if two people try to buy the last item at the 
 
 Skipped: line-by-line audit of every page/process file — summary is based on README, schema, DAOs, and helpers.
 Risk: demo passwords are in `database/seed.sql` and uploaded images reset on redeploy — rotate the admin password and don't rely on local uploads in production.
-z
